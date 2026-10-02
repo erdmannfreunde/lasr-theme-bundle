@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.6 (unveröffentlicht)
+
+- Referenzen: Die Detailansicht nutzt jetzt das Twig-Template des Themes. Bisher hat das `.html5`-Template des Portfolio-Bundles gewonnen, weil das Theme-Bundle vor dem Portfolio-Bundle geladen wurde. Datum, Kategorien und Kunde stehen damit wie vorgesehen in einer Leiste unter der Überschrift, leere Angaben werden ausgeblendet.
+- Hinweis: Wer die Detailansicht per CSS angepasst hat, sollte sie prüfen – `.portfolio__client` ist jetzt ein `div` in `.portfolio__meta` statt eines Absatzes.
+
 ## 5.0.5 (29.09.2026)
 
 - Lizenzbedingungen liegen dem Paket jetzt bei: `LIZENZ-de.txt` als maßgebliche Fassung und `LICENSE-en.txt` als englische Übersetzung. Bisher enthielt das Paket keinerlei Lizenztext.

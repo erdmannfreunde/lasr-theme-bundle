@@ -1,15 +1,23 @@
-<div class="layout_full block{{ class }}" itemscope itemtype="http://schema.org/Article">
+<div class="layout_full portfolio block{{ class }}" itemscope itemtype="http://schema.org/Article">
 
     <h1 itemprop="name">{{ headline }}</h1>
 
     <aside class="portfolio__meta">
         <div class="portfolio__date">{{ date }}</div>
-        <div class="portfolio__categories">{{ category_titles }}</div>
-        <div class="portfolio__client">{{ client }}</div>
+        {% if category_titles|default %}
+            <div class="portfolio__categories">{{ category_titles|raw }}</div>
+        {% endif %}
+        {% if client %}
+            <div class="portfolio__client">{{ client }}</div>
+        {% endif %}
     </aside>
 
     <div class="portfolio__content">
-        {{ text|raw }}
+        {% if hasText is not same as(false) and hasText.invoke() %}
+            {{ text|raw }}
+        {% elseif teaser|default %}
+            <div class="teaser block">{{ teaser|raw }}</div>
+        {% endif %}
     </div>
 
   </div>
