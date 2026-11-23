@@ -1,0 +1,10 @@
+{#
+ Sticky-Header: blendet den Header beim Hochscrollen ein und beim Runterscrollen aus.
+#}
+<script src="/assets/lasr-theme/js/sticky-header.js"></script>
+<script>
+  // fehlt bei älteren Theme-Dateien
+  if (typeof StickyHeader === 'function') {
+    new StickyHeader('#header')
+  }
+</script>
