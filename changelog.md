@@ -17,9 +17,12 @@
 - Referenzen als Slider: Das neue Template `mod_portfoliolist_slider` zeigt eine Referenzliste als Swiper-Slider (Smartphone 1 plus Anschnitt des nächsten, ab 550px 2, ab 940px 3 Einträge nebeneinander). Die Slides laufen bis zum Browserrand, bereits gesehene sind abgeblendet. Auswahl im Modul unter „Individuelles Template“. Script und Styles kommen vom Contao-Slider-Element, beide funktionieren zusammen auf einer Seite. In der Demo nutzt die Startseite den Slider.
 - Referenzen: Neues Twig-Template `portfolio_latest` mit Bild, Überschrift und Teaser in dunkler Schrift auf Weiß. Die ganze Karte ist verlinkt, der Link „Weiterlesen“ entfällt. In der Demo nutzt es der Slider auf der Startseite, die Demo-Referenzen haben dafür neue Überschriften, Teaser und Kunden.
 - Slider: Die Pfeile von Content-Slider und Referenzen-Slider stehen jetzt in hellen Kreisen rechts unter dem Slider statt seitlich auf dem Bild, bei Hover in der Markenfarbe. Die Punkte des Content-Sliders bleiben auf dem Bild, der Referenzen-Slider kommt ohne Punkte aus.
+- Fakten: `text--fact` übernimmt jetzt den Border-Radius des Presets (`--text-fact-border-radius`, Standard `var(--base-border-radius)`).
+- Demo-Inhalte: Alle Seitenlayouts binden `js_countup` ein, die Zahlen auf Startseite und Unternehmen zählen jetzt hoch. Bisher war es nur im Layout „Layout begrenzt“ aktiv.
 - Hinweis: Der Referenzen-Slider braucht die aktuelle `components/_portfolio.scss`. Die Karten-Styles hängen jetzt an `.portfolio-list .layout_short` statt an `.portfolio-list .portfolio__items .layout_short`. Eine eigene `_portfolio.scss` im Custom-Verzeichnis entsprechend anpassen, sonst sind die Karten im Slider ungestaltet.
 - Hinweis: Wer `portfolio_latest` schon nutzt: Das Template des Themes ersetzt das des Portfolio-Bundles, der Link „Weiterlesen“ fällt weg. Die Gestaltung steckt in der aktuellen `components/_portfolio.scss`.
 - Hinweis: Die Pfeile unter dem Slider kommen aus `components/_slider.scss`. Mit einer eigenen `_slider.scss` im Custom-Verzeichnis bleiben sie seitlich auf dem Bild.
+- Hinweis: Count-up für Fakten: im Seitenlayout unter „JavaScript-Templates“ `js_countup` auswählen. Eigene `_text.scss` oder `_variables.scss` im Custom-Verzeichnis erhalten den Border-Radius der Fakten nicht automatisch.
 
 ## 5.0.5 (29.09.2026)
 
