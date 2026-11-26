@@ -1,0 +1,32 @@
+{# Referenzen als Slider – Script und Styles vom Contao-Slider-Element, damit beide auf einer Seite nur einmal laden #}
+{% extends '@Contao/mod_portfoliolist.html.twig' %}
+
+{% block content %}
+
+    {% if not items|default %}
+        <p class="empty">{{ empty|default }}</p>
+    {% else %}
+        {% set slider_settings = {
+            slidesPerView: 1.15,
+            spaceBetween: 16,
+            pagination: false,
+            breakpoints: {
+                550: { slidesPerView: 2, spaceBetween: 30 },
+                940: { slidesPerView: 3, spaceBetween: 30 },
+            },
+        } %}
+        <div class="swiper portfolio__slider" data-settings="{{ slider_settings|json_encode }}">
+            <div class="swiper-wrapper">
+                {% for item in items %}
+                    <div class="swiper-slide">{{ item|raw }}</div>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+
+        {{ block('script', '@Contao/content_element/swiper.html.twig') }}
+        {{ block('style', '@Contao/content_element/swiper.html.twig') }}
+    {% endif %}
+
+{% endblock %}
