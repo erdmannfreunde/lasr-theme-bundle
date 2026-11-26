@@ -11,7 +11,7 @@
 - Referenzen: Die Detailansicht nutzt jetzt das Twig-Template des Themes.
 - Referenzen als Slider: Das neue Template `mod_portfoliolist_slider` zeigt eine Referenzliste als Swiper-Slider (Smartphone 1 plus Anschnitt des nächsten, ab 550px 2, ab 940px 3 Einträge nebeneinander). Die Slides laufen bis zum Browserrand, bereits gesehene sind abgeblendet. Auswahl im Modul unter „Individuelles Template“. Script und Styles kommen vom Contao-Slider-Element, beide funktionieren zusammen auf einer Seite. In der Demo nutzt die Startseite den Slider.
 - Referenzen: Neues Twig-Template `portfolio_latest` mit Bild, Überschrift und Teaser in dunkler Schrift auf Weiß. Die ganze Karte ist verlinkt, der Link „Weiterlesen“ entfällt. In der Demo nutzt es der Slider auf der Startseite, die Demo-Referenzen haben dafür neue Überschriften, Teaser und Kunden.
-- Slider: Die Pfeile von Content-Slider und Referenzen-Slider stehen jetzt in hellen Kreisen rechts unter dem Slider statt seitlich auf dem Bild, bei Hover in der Markenfarbe. Die Punkte des Content-Sliders bleiben auf dem Bild, der Referenzen-Slider kommt ohne Punkte aus.
+- Slider: Die Pfeile von Content-Slider und Referenzen-Slider stehen jetzt als hellgraue Buttons rechts unter dem Slider statt seitlich auf dem Bild, mit dem Radius der Buttons (`--button-border-radius`) und bei Hover in der Markenfarbe. Die Punkte des Content-Sliders bleiben auf dem Bild, der Referenzen-Slider kommt ohne Punkte aus.
 - Fakten: `text--fact` übernimmt jetzt den Border-Radius des Presets (`--text-fact-border-radius`, Standard `var(--base-border-radius)`).
 - Demo-Inhalte: Alle Seitenlayouts binden `js_countup` ein, die Zahlen auf Startseite und Unternehmen zählen jetzt hoch. Bisher war es nur im Layout „Layout begrenzt“ aktiv.
 
