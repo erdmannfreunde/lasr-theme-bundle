@@ -2,31 +2,35 @@
 
 ## 5.1.0 (unveröffentlicht)
 
-- Dachzeile: Überschrift- und Text-Elemente haben das neue Feld „Dachzeile“ (über `nutshell-framework/core-bundle`). Farbe über `--headline-supline-color`.
-- Sticky-Header: Das JavaScript-Template `js_header--sticky` blendet den Header beim Hochscrollen ein und beim Runterscrollen aus. In der Demo ist er in allen Seitenlayouts aktiv.
-- Mobiles Menü: Beim Öffnen springt die Seite nicht mehr an den Seitenanfang.
-- Mobiles Menü und Sticky-Header berücksichtigen Inhalte über dem Header, z. B. einen Layoutbereich oben.
-- Demo: Hinweis auf die fiktiven Inhalte und Umschalter Standard/Styleguide stehen in einer Leiste über dem Header (`.demo-bar`) statt im Button am rechten Rand. Der Startseitenpunkt „Dokumentation“ heißt jetzt „Styleguide“, alle Seiten darin liegen unter `/styleguide/…`.
-- Hauptnavigation: Bei skalierter Windows-Anzeige (z. B. 125 %) passte knapp unter 832px keine Media Query, die Navigation wurde fehlerhaft dargestellt.
-- Referenzen: Die Detailansicht nutzt jetzt das Twig-Template des Themes.
-- Referenzen als Slider: Das neue Template `mod_portfoliolist_slider` zeigt eine Referenzliste als Swiper-Slider (Smartphone 1 plus Anschnitt des nächsten, ab 550px 2, ab 940px 3 Einträge nebeneinander). Die Slides laufen bis zum Browserrand, bereits gesehene sind abgeblendet. Auswahl im Modul unter „Individuelles Template“. Script und Styles kommen vom Contao-Slider-Element, beide funktionieren zusammen auf einer Seite. In der Demo nutzt die Startseite den Slider.
-- Referenzen: Neues Twig-Template `portfolio_latest` mit Bild, Überschrift und Teaser in dunkler Schrift auf Weiß. Die ganze Karte ist verlinkt, der Link „Weiterlesen“ entfällt. In der Demo nutzt es der Slider auf der Startseite, die Demo-Referenzen haben dafür neue Überschriften, Teaser und Kunden.
-- Slider: Die Pfeile von Content-Slider und Referenzen-Slider stehen jetzt als hellgraue Buttons rechts unter dem Slider statt seitlich auf dem Bild, mit dem Radius der Buttons (`--button-border-radius`) und bei Hover in der Markenfarbe. Die Punkte des Content-Sliders bleiben auf dem Bild, der Referenzen-Slider kommt ohne Punkte aus.
-- Fakten: `text--fact` übernimmt jetzt den Border-Radius des Presets (`--text-fact-border-radius`, Standard `var(--base-border-radius)`).
-- Demo-Inhalte: Alle Seitenlayouts binden `js_countup` ein, die Zahlen auf Startseite und Unternehmen zählen jetzt hoch. Bisher war es nur im Layout „Layout begrenzt“ aktiv.
+### Neu
+
+- **Sticky-Header:** Das JavaScript-Template `js_header--sticky` blendet den Header beim Hochscrollen ein und beim Runterscrollen aus. In der Demo ist er in allen Seitenlayouts aktiv.
+- **Referenzen als Slider:** Das neue Template `mod_portfoliolist_slider` zeigt Referenzen als Slider mit bis zu drei Einträgen nebeneinander. Auswahl im Modul unter „Individuelles Template“.
+- **Dachzeile:** Überschrift- und Text-Elemente haben das neue Feld „Dachzeile“ (über `nutshell-framework/core-bundle`). Farbe über `--headline-supline-color`.
+- **Referenzen:** Neues Twig-Template `portfolio_latest` mit Bild, Überschrift und Teaser in dunkler Schrift auf Weiß. Die ganze Karte ist verlinkt, der Link „Weiterlesen“ entfällt. In der Demo nutzt es der Slider auf der Startseite, die Demo-Referenzen haben dafür neue Überschriften, Teaser und Kunden.
+- **Slider:** Die Pfeile von Content-Slider und Referenzen-Slider stehen jetzt als hellgraue Buttons rechts unter dem Slider statt seitlich auf dem Bild, mit dem Radius der Buttons (`--button-border-radius`) und bei Hover in der Markenfarbe. Die Punkte des Content-Sliders bleiben auf dem Bild, der Referenzen-Slider kommt ohne Punkte aus.
+- **Header-Bereich:** Mobiles Menü und Sticky-Header berücksichtigen Inhalte über dem Header, z. B. einen Layoutbereich oben.
+
+### Bugfixes
+
+- **Mobiles Menü:** Beim Öffnen springt die Seite nicht mehr an den Seitenanfang.
+- **Hauptnavigation:** Bei skalierter Windows-Anzeige (z. B. 125 %) passte knapp unter 832px keine Media Query, die Navigation wurde fehlerhaft dargestellt.
+- **Referenzen:** Die Detailansicht nutzt jetzt das Twig-Template des Themes.
+- **Fakten:** `text--fact` übernimmt jetzt den Border-Radius des Presets (`--text-fact-border-radius`, Standard `var(--base-border-radius)`).
+- **Demo-Inhalte:** Alle Seitenlayouts binden `js_countup` ein, die Zahlen auf Startseite und Unternehmen zählen jetzt hoch. Bisher war es nur im Layout „Layout begrenzt“ aktiv.
 
 ### Hinweise zum Update
 
-- Datenbank aktualisieren (Contao Manager oder `contao:migrate`), damit das Feld „Dachzeile“ angelegt wird.
-- Bestehende Seitenlayouts bleiben unverändert. Für den Sticky-Header im Seitenlayout unter „JavaScript-Templates“ `js_header--sticky` auswählen – dafür werden die aktuellen Theme-Dateien gebraucht.
-- Eigene `_config.scss` im Custom-Verzeichnis: `52em - 0.0625em` durch `52em - $max-diff` ersetzen und `$max-diff: 0.00125em;` vor `$additional_breakpoints` definieren.
-- Eigene `_type.scss`, `_layout.scss` oder `navigation.js` im Custom-Verzeichnis erhalten Dachzeile, Sticky-Header und die Korrekturen am mobilen Menü nicht automatisch.
-- Referenz-Detailansicht: `.portfolio__client` ist jetzt ein `div` in `.portfolio__meta` statt eines Absatzes. Eigenes CSS dafür prüfen.
-- Referenzen-Slider: braucht die aktuelle `components/_portfolio.scss`. Die Karten-Styles hängen jetzt an `.portfolio-list .layout_short` statt an `.portfolio-list .portfolio__items .layout_short`. Eine eigene `_portfolio.scss` im Custom-Verzeichnis entsprechend anpassen, sonst sind die Karten im Slider ungestaltet.
-- Wer `portfolio_latest` schon nutzt: Das Template des Themes ersetzt das des Portfolio-Bundles, der Link „Weiterlesen“ fällt weg. Die Gestaltung steckt in der aktuellen `components/_portfolio.scss`.
-- Pfeile unter dem Slider kommen aus `components/_slider.scss`. Mit einer eigenen `_slider.scss` im Custom-Verzeichnis bleiben sie seitlich auf dem Bild.
-- Count-up für Fakten: im Seitenlayout unter „JavaScript-Templates“ `js_countup` auswählen. Eigene `_text.scss` oder `_variables.scss` im Custom-Verzeichnis erhalten den Border-Radius der Fakten nicht automatisch.
-- Der bisherige Button „Dokumentation/Demo“ (`.btn--feedback`) bleibt gestaltet, bestehende Installationen müssen nichts ändern.
+- **Datenbank:** Aktualisieren (Contao Manager oder `contao:migrate`), damit das Feld „Dachzeile“ angelegt wird.
+- **Sticky-Header:** Bestehende Seitenlayouts bleiben unverändert. Zum Einschalten im Seitenlayout unter „JavaScript-Templates“ `js_header--sticky` auswählen – dafür werden die aktuellen Theme-Dateien gebraucht.
+- **Hauptnavigation:** In einer eigenen `_config.scss` im Custom-Verzeichnis `52em - 0.0625em` durch `52em - $max-diff` ersetzen und `$max-diff: 0.00125em;` vor `$additional_breakpoints` definieren.
+- **Custom-Verzeichnis:** Eigene `_type.scss`, `_layout.scss` oder `navigation.js` im Custom-Verzeichnis erhalten Dachzeile, Sticky-Header und die Korrekturen am mobilen Menü nicht automatisch.
+- **Referenz-Detailansicht:** `.portfolio__client` ist jetzt ein `div` in `.portfolio__meta` statt eines Absatzes. Eigenes CSS dafür prüfen.
+- **Referenzen-Slider:** Braucht die aktuelle `components/_portfolio.scss`. Die Karten-Styles hängen jetzt an `.portfolio-list .layout_short` statt an `.portfolio-list .portfolio__items .layout_short`. Eine eigene `_portfolio.scss` im Custom-Verzeichnis entsprechend anpassen, sonst sind die Karten im Slider ungestaltet.
+- **`portfolio_latest`:** Das Template des Themes ersetzt das des Portfolio-Bundles, der Link „Weiterlesen“ fällt weg. Die Gestaltung steckt in der aktuellen `components/_portfolio.scss`.
+- **Slider:** Die Pfeile unter dem Slider kommen aus `components/_slider.scss`. Mit einer eigenen `_slider.scss` im Custom-Verzeichnis bleiben sie seitlich auf dem Bild.
+- **Fakten:** Für den Count-up im Seitenlayout unter „JavaScript-Templates“ `js_countup` auswählen. Eigene `_text.scss` oder `_variables.scss` im Custom-Verzeichnis erhalten den Border-Radius der Fakten nicht automatisch.
+- **Demo-Button:** Der bisherige Button „Dokumentation/Demo“ (`.btn--feedback`) bleibt gestaltet, bestehende Installationen müssen nichts ändern.
 
 ## 5.0.5 (29.09.2026)
 
