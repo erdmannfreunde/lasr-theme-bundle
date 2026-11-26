@@ -12,9 +12,9 @@ Außerdem besticht es durch seinen modularen Aufbau und ist damit gut individual
 
 Du möchtest LASR im Einsatz sehen? Schau es dir in der Demo oder im Theme-Showcase an.
 
-- [Mehr über LASR erfahren](https://erdmann-freunde.de/contao-themes/lasr)
-- [Demo](https://lasr-4.contao-theme.de/)
-- [Dokumentation](https://erdmann-freunde.de/dokumentationen/contao-themes)
-- [Theme-Showcase](https://erdmann-freunde.de/contao-themes/showcase)
+- [Mehr über LASR erfahren](https://www.flow-contao-themes.de/contao-themes/lasr)
+- [Demo](https://lasr-5.contao-theme.de/)
+- [Dokumentation](https://docs.flow-contao-themes.de)
+- [Theme-Showcase](https://www.flow-contao-themes.de/showcase/lasr)
 
-Weitere Contao Themes findest du hier: [Contao Themes](https://erdmann-freunde.de/contao-themes)
+Weitere Contao Themes findest du hier: [Contao Themes](https://www.flow-contao-themes.de/contao-themes)
