@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.1.0 (unveröffentlicht)
+## 5.1.0 (27.11.2026)
 
 ### Neu
 
